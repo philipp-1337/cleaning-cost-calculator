@@ -66,8 +66,8 @@ export default function CleaningCalculator() {
     window.location.reload();
   });
 
-    // Tab state: 0 = Verwaltung, 1 = Übersicht
-    const [activeTab, setActiveTab] = useState(0);
+  // Tab state: 0 = Verwaltung, 1 = Übersicht
+  const [activeTab, setActiveTab] = useState(0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
@@ -135,7 +135,7 @@ export default function CleaningCalculator() {
                 <div className="py-12 flex justify-center items-center">
                   <Spinner />
                 </div>
-              ) : entries.length === 0 && payments.length === 0 ? (
+              ) : entries.length === 0 && payments.length === 0 && expenses.length === 0 ? (
                 <p className="text-gray-500 text-center py-8">
                   Noch keine Einträge vorhanden
                 </p>

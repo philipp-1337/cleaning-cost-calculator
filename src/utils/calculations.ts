@@ -25,10 +25,6 @@ export function calculateTotalPaid(payments: Payment[]): number {
   return payments.reduce((sum, payment) => sum + payment.amount, 0);
 }
 
-export function calculateBalance(totalPaid: number, totalCosts: number): number {
-  return totalPaid - totalCosts;
-}
-
 export function calculateBalanceWithExpenses(totalPaid: number, entries: Entry[], expenses: Expense[]): number {
   return totalPaid - calculateTotalAllCosts(entries, expenses);
 }

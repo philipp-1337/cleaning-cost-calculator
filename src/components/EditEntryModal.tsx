@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { Entry, NewEntry } from '../types';
 import { MINUTE_OPTIONS } from '../constants';
 
@@ -16,15 +16,6 @@ export default function EditEntryModal({ entry, onSave, onClose }: EditEntryModa
     minutes: entry.minutes,
   });
   const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    setEditValues({
-      date: entry.date,
-      persons: entry.persons,
-      hours: entry.hours,
-      minutes: entry.minutes,
-    });
-  }, [entry]);
 
   const handleSave = async () => {
     setIsSaving(true);

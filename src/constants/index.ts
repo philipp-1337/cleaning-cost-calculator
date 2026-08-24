@@ -6,7 +6,7 @@ export const MINUTE_OPTIONS = [0, 15, 30, 45] as const;
 export const DEFAULT_NEW_ENTRY = {
   date: '',
   persons: 2,
-  hours: 0,
+  hours: 2,
   minutes: 0
 };
 
