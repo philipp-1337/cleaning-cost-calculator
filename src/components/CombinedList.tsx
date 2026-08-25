@@ -203,7 +203,7 @@ export default function CombinedList({
                 type="date"
                 value={editingExpense.date}
                 onChange={e => setEditingExpense({ ...editingExpense, date: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 disabled={savingExpense}
               />
             </div>
@@ -213,7 +213,7 @@ export default function CombinedList({
                 type="text"
                 value={editingExpense.description}
                 onChange={e => setEditingExpense({ ...editingExpense, description: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Beschreibung"
                 disabled={savingExpense}
               />
@@ -225,7 +225,7 @@ export default function CombinedList({
                 step="0.01"
                 value={editingExpense.amount}
                 onChange={e => setEditingExpense({ ...editingExpense, amount: parseFloat(e.target.value) })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Betrag (€)"
                 disabled={savingExpense}
               />
@@ -236,7 +236,7 @@ export default function CombinedList({
                 type="text"
                 value={editingExpense.buyer ?? ""}
                 onChange={e => setEditingExpense({ ...editingExpense, buyer: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Käufer/in (optional)"
                 disabled={savingExpense}
               />
@@ -277,7 +277,7 @@ export default function CombinedList({
                 type="date"
                 value={editingPayment.date}
                 onChange={e => setEditingPayment({ ...editingPayment, date: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 disabled={savingPayment}
               />
             </div>
@@ -288,7 +288,7 @@ export default function CombinedList({
                 step="0.01"
                 value={editingPayment.amount}
                 onChange={e => setEditingPayment({ ...editingPayment, amount: parseFloat(e.target.value) })}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 placeholder="Betrag (€)"
                 disabled={savingPayment}
               />

@@ -42,7 +42,7 @@ export default function EditEntryModal({ entry, onSave, onClose }: EditEntryModa
             type="date"
             value={editValues.date}
             onChange={e => handleChange('date', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
@@ -54,7 +54,7 @@ export default function EditEntryModal({ entry, onSave, onClose }: EditEntryModa
             min="1"
             value={editValues.persons}
             onChange={e => handleChange('persons', parseInt(e.target.value) || 1)}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -67,7 +67,7 @@ export default function EditEntryModal({ entry, onSave, onClose }: EditEntryModa
               min="0"
               value={editValues.hours}
               onChange={e => handleChange('hours', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div>
@@ -77,7 +77,7 @@ export default function EditEntryModal({ entry, onSave, onClose }: EditEntryModa
             <select
               value={editValues.minutes}
               onChange={e => handleChange('minutes', parseInt(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {MINUTE_OPTIONS.map(min => (
                 <option key={min} value={min}>{min}</option>

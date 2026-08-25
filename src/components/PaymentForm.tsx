@@ -49,7 +49,7 @@ export default function PaymentForm({ onAdd }: PaymentFormProps) {
             type="date"
             value={newPayment.date}
             onChange={(e) => setNewPayment({ ...newPayment, date: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
           />
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function PaymentForm({ onAdd }: PaymentFormProps) {
               ...newPayment,
               amount: e.target.value
             })}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full px-3 h-11 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
             placeholder="270.00"
           />
         </div>
