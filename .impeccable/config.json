@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "text-gray-900",
+        "files": [
+          "src/components/ImportExportSection.tsx"
+        ],
+        "createdAt": "2026-08-25T12:13:56.697Z",
+        "reason": "Deliberate contrast fix: text-white on bg-yellow-500 measured ~1.9:1 (WCAG AA fail), text-gray-900 on bg-yellow-500 measures ~9.5:1 (passes AA). Dark text is the correct choice on this light/bright yellow, not a washed-out gray."
+      }
+    ]
+  }
+}

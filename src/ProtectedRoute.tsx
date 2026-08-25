@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children }: { children: React.ReactNode
 
   if (loading) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-white bg-opacity-60 z-50">
+      <div className="fixed inset-0 flex items-center justify-center bg-white/60 dark:bg-gray-900/60 z-50">
         <Spinner />
       </div>
     );

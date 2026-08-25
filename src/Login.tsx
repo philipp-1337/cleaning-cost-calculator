@@ -37,38 +37,38 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-lg w-full max-w-sm">
-        <h2 className="text-2xl font-bold mb-6 text-gray-800">Login</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-950">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-sm">
+        <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">Login</h2>
         <div className="mb-4">
-          <label className="block mb-1 text-gray-700">E-Mail</label>
+          <label className="block mb-1 text-gray-700 dark:text-gray-300">E-Mail</label>
           <input
             type="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
             autoComplete="username"
           />
         </div>
         <div className="mb-6">
-          <label className="block mb-1 text-gray-700">Passwort</label>
+          <label className="block mb-1 text-gray-700 dark:text-gray-300">Passwort</label>
           <input
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
             autoComplete="current-password"
           />
         </div>
-        {error && <div className="mb-4 text-red-600 text-sm">{error}</div>}
+        {error && <div className="mb-4 text-red-600 dark:text-red-400 text-sm">{error}</div>}
         {loading ? (
           <Spinner /> // Show spinner while loading
         ) : (
           <button
             type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition cursor-pointer"
+            className="w-full min-h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition cursor-pointer"
           >
             Login
           </button>

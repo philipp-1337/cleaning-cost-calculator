@@ -2,80 +2,81 @@ import { useState } from 'react';
 import type { Entry, Payment, Expense, ImportData } from '../types';
 import { saveEntryToFirestore, savePaymentToFirestore, saveExpenseToFirestore } from '../services/firestoreService';
 import { calculateTotalHours, calculateCost } from '../utils/calculations';
+import { useToast } from './useToast';
 
 export function useImportExport(
-  entries: Entry[], 
+  entries: Entry[],
   payments: Payment[],
-  expenses: Expense[],
-  onImportSuccess: (entries: Entry[], payments: Payment[], expenses: Expense[]) => void
+  expenses: Expense[]
 ) {
   const [dragActive, setDragActive] = useState(false);
+  const { showError, showSuccess } = useToast();
 
   const handleImport = async (file: File) => {
     const reader = new FileReader();
-    
+
     reader.onload = async (e) => {
+      let data: ImportData;
       try {
-        const data: ImportData = JSON.parse(e.target?.result as string);
-        
-        // Import entries
-        if (data.entries && Array.isArray(data.entries)) {
-          for (const entry of data.entries) {
-            const totalHours = calculateTotalHours(entry.hours, entry.minutes);
-            const cost = calculateCost(entry.persons, totalHours);
-            const entryData = {
-              date: entry.date,
-              persons: entry.persons,
-              hours: entry.hours,
-              minutes: entry.minutes,
-              totalHours,
-              cost
-            };
-            try {
-              await saveEntryToFirestore(entryData);
-            } catch (err) {
-              console.error('Fehler beim Speichern eines Eintrags:', err);
-            }
-          }
-        }
-        
-        // Import payments
-        if (data.payments && Array.isArray(data.payments)) {
-          for (const payment of data.payments) {
-            const paymentData = {
-              date: payment.date,
-              amount: payment.amount
-            };
-            try {
-              await savePaymentToFirestore(paymentData);
-            } catch (err) {
-              console.error('Fehler beim Speichern einer Zahlung:', err);
-            }
-          }
-        }
-        
-        // Import expenses
-        if (data.expenses && Array.isArray(data.expenses)) {
-          for (const expense of data.expenses) {
-            const expenseData = {
-              date: expense.date,
-              description: expense.description,
-              amount: expense.amount,
-              buyer: expense.buyer
-            };
-            try {
-              await saveExpenseToFirestore(expenseData);
-            } catch (err) {
-              console.error('Fehler beim Speichern einer Ausgabe:', err);
-            }
-          }
-        }
-        onImportSuccess(data.entries || [], data.payments || [], data.expenses || []);
+        data = JSON.parse(e.target?.result as string);
       } catch {
-        alert('Ungültige JSON-Datei!');
+        showError('Ungültige JSON-Datei!');
+        return;
+      }
+
+      // Firestore's realtime subscriptions (useEntries/usePayments/useExpenses)
+      // pick up every write below on their own, so writes fire in parallel
+      // and the UI never needs a full page reload to reflect the import.
+      const entryWrites = Array.isArray(data.entries)
+        ? data.entries.map(entry => {
+          const totalHours = calculateTotalHours(entry.hours, entry.minutes);
+          const cost = calculateCost(entry.persons, totalHours);
+          return saveEntryToFirestore({
+            date: entry.date,
+            persons: entry.persons,
+            hours: entry.hours,
+            minutes: entry.minutes,
+            totalHours,
+            cost
+          });
+        })
+        : [];
+
+      const paymentWrites = Array.isArray(data.payments)
+        ? data.payments.map(payment =>
+          savePaymentToFirestore({ date: payment.date, amount: payment.amount })
+        )
+        : [];
+
+      const expenseWrites = Array.isArray(data.expenses)
+        ? data.expenses.map(expense =>
+          saveExpenseToFirestore({
+            date: expense.date,
+            description: expense.description,
+            amount: expense.amount,
+            buyer: expense.buyer
+          })
+        )
+        : [];
+
+      const results = await Promise.allSettled([...entryWrites, ...paymentWrites, ...expenseWrites]);
+      const failedCount = results.filter(r => r.status === 'rejected').length;
+
+      if (failedCount > 0) {
+        results.forEach(r => {
+          if (r.status === 'rejected') console.error('Fehler beim Importieren eines Eintrags:', r.reason);
+        });
+        showError(
+          results.length === failedCount
+            ? 'Import fehlgeschlagen!'
+            : `${failedCount} von ${results.length} Einträgen konnten nicht importiert werden.`
+        );
+      }
+      if (failedCount < results.length) {
+        showSuccess('Import erfolgreich abgeschlossen.');
       }
     };
-    
+
     reader.readAsText(file);
   };
 
@@ -86,9 +87,9 @@ export function useImportExport(
       expenses,
       exportDate: new Date().toISOString()
     };
-    
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { 
-      type: 'application/json' 
+
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+      type: 'application/json'
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -96,10 +97,10 @@ export function useImportExport(
     a.download = `cleaning-data-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    };
+  };
 
-    // Neue Exportfunktion für menschenlesbaren Text
-    const handleHumanExport = () => {
+  // Neue Exportfunktion für menschenlesbaren Text
+  const handleHumanExport = () => {
     let text = `Reinigungs- und Zahlungsübersicht\n\n`;
     if (entries.length === 0 && payments.length === 0 && expenses.length === 0) {
       text += 'Es wurden keine Reinigungseinträge, Zahlungen oder Auslagen gefunden.\n';
@@ -171,7 +172,7 @@ export function useImportExport(
           const expense = item.expense;
           gesamtAuslagen += expense.amount;
           saldo -= expense.amount;
-          text += `Am ${date} wurde eine Ausgabe in Höhe von ${expense.amount.toFixed(2)} € für "${expense.description}"${expense.buyer ? ` (Käufer: ${expense.buyer})` : ''} erfasst.\n`;
+          text += `Am ${date} wurde eine Ausgabe in Höhe von ${expense.amount.toFixed(2)} € für "${expense.description}"${expense.buyer ? ` (Käufer: ${expense.buyer})` : ""} erfasst.\n`;
         }
       });
       text += `\nGesamtkosten: ${gesamtKosten.toFixed(2)} €\n`;

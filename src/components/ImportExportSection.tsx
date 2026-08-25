@@ -26,7 +26,7 @@ export default function ImportExportSection({
 }: ImportExportSectionProps) {
   return (
     <div
-      className={`bg-white rounded-lg shadow-lg p-6 mb-6 transition border-2 ${
+      className={`bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6 transition border-2 ${
         dragActive ? 'border-blue-400' : 'border-transparent'
       }`}
       onDragOver={onDragOver}
@@ -37,7 +37,7 @@ export default function ImportExportSection({
         <div className="flex gap-2">
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
+            className="min-h-11 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
             aria-label="Importieren"
           >
             <span className="sm:hidden">
@@ -59,7 +59,7 @@ export default function ImportExportSection({
           />
           <button
             onClick={onExport}
-            className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
+            className="min-h-11 bg-green-700 hover:bg-green-800 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
             aria-label="Exportieren"
           >
             <span className="sm:hidden">
@@ -69,7 +69,7 @@ export default function ImportExportSection({
           </button>
           <button
             onClick={onHumanExport}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
+            className="min-h-11 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
             aria-label="Human Export"
           >
             <span className="sm:hidden">
@@ -78,14 +78,14 @@ export default function ImportExportSection({
             <span className="hidden sm:inline">Human Export</span>
           </button>
         </div>
-        <div className="text-sm text-gray-500">
-          {dragActive 
-            ? 'Datei hier ablegen zum Importieren...' 
+        <div className="text-sm text-gray-500 dark:text-gray-400">
+          {dragActive
+            ? 'Datei hier ablegen zum Importieren...'
             : 'JSON-Datei per Drag & Drop oder Import-Button hochladen.'
           }
         </div>
       </div>
-      
+
       {children}
     </div>
   );

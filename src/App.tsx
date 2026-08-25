@@ -61,25 +61,22 @@ export default function CleaningCalculator() {
     handleDragOver,
     handleDragLeave,
     handleDrop
-  } = useImportExport(entries, payments, expenses, () => {
-    // Reload page after import to fetch new data
-    window.location.reload();
-  });
+  } = useImportExport(entries, payments, expenses);
 
   // Tab state: 0 = Verwaltung, 1 = Übersicht
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-950 p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
             Reinigungskosten-Rechner
           </h1>
           <button
             onClick={logout}
-            className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
+            className="min-h-11 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-100 font-medium py-2 px-4 rounded-lg transition flex items-center justify-center cursor-pointer"
             aria-label="Logout"
           >
             <span className="md:hidden">
@@ -129,14 +126,14 @@ export default function CleaningCalculator() {
               loading={loading || expensesLoading}
               totalExpenses={totalExpenses}
             />
-            <div className="bg-white rounded-lg shadow-lg p-6 mt-6">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Übersicht</h2>
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mt-6">
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">Übersicht</h2>
               {loading ? (
                 <div className="py-12 flex justify-center items-center">
                   <Spinner />
                 </div>
               ) : entries.length === 0 && payments.length === 0 && expenses.length === 0 ? (
-                <p className="text-gray-500 text-center py-8">
+                <p className="text-gray-500 dark:text-gray-400 text-center py-8">
                   Noch keine Einträge vorhanden
                 </p>
               ) : (
